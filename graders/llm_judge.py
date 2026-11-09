@@ -16,12 +16,13 @@ match the binary verdict. Per-criterion diagnostics still live in
 ``pass_threshold`` field that survives in a YAML during the migration
 is ignored gracefully.
 
-Supports two backends:
+Supports three backends:
   - "openai":   OpenAI-compatible chat completions (OpenRouter, OpenAI proper)
   - "azure":    Azure OpenAI with deployment-based routing (needs api-key header
                 and max_completion_tokens for reasoning models like gpt-5)
+  - "openrouter-azure": OpenRouter with Azure as the only allowed provider.
 
-Backend is selected via DOLPHINBENCH_JUDGE_BACKEND env var (default: "openai").
+Select the backend with DOLPHINBENCH_JUDGE_BACKEND. The default is "azure".
 """
 
 from __future__ import annotations
@@ -257,10 +258,16 @@ def _call_azure(system_prompt: str, user_prompt: str, config: dict,
     deployment = config.get("azure_deployment", AZURE_DEPLOYMENT)
     api_version = config.get("azure_api_version", AZURE_API_VERSION)
 
-    if not endpoint:
+    via_openrouter = config.get("backend", BACKEND) == "openrouter-azure"
+    if via_openrouter:
+        api_key = os.environ.get("OPENROUTER_API_KEY", "")
+    if not endpoint and not via_openrouter:
         raise RuntimeError("Missing AZURE_OPENAI_ENDPOINT env var")
     if not api_key:
-        raise RuntimeError("Missing AZURE_OPENAI_API_KEY env var")
+        raise RuntimeError(
+            "Missing OPENROUTER_API_KEY env var" if via_openrouter
+            else "Missing AZURE_OPENAI_API_KEY env var"
+        )
 
     url = (
         f"{endpoint}/openai/deployments/{deployment}"
@@ -275,21 +282,29 @@ def _call_azure(system_prompt: str, user_prompt: str, config: dict,
         "reasoning_effort": config.get("reasoning_effort", JUDGE_REASONING_EFFORT),
         "response_format": {"type": "json_object"},
     }
+    headers = {"api-key": api_key, "Content-Type": "application/json"}
+    if via_openrouter:
+        url = "https://openrouter.ai/api/v1/chat/completions"
+        body["model"] = "openai/" + deployment
+        body["provider"] = {"only": ["azure"], "allow_fallbacks": False,
+                            "require_parameters": True}
+        headers = {"Authorization": "Bearer " + api_key,
+                   "Content-Type": "application/json"}
     data = json.dumps(body).encode()
     req = urllib.request.Request(
         url,
         data=data,
-        headers={
-            "api-key": api_key,
-            "Content-Type": "application/json",
-        },
+        headers=headers,
         method="POST",
     )
     started = time.monotonic()
     raw = _urlopen_json(req, timeout, model=deployment)
+    if via_openrouter and raw.get("provider") != "Azure":
+        raise RuntimeError("OpenRouter did not confirm the Azure provider.")
     from graders.judge_recording import record_response
     record_response({"model": deployment,
-                     **{key: value for key, value in body.items() if key != "messages"}},
+                     **{key: value for key, value in body.items()
+                        if key not in {"messages", "model", "provider"}}},
                     body["messages"], raw, (time.monotonic() - started) * 1000)
 
     choice = raw["choices"][0]
@@ -329,7 +344,7 @@ def _call_judge(system_prompt: str, user_prompt: str, config: dict,
     if recorded is not None:
         return recorded
     backend = config.get("backend", BACKEND)
-    if backend == "azure":
+    if backend in {"azure", "openrouter-azure"}:
         return _call_azure(
             system_prompt, user_prompt, config,
             timeout=timeout if timeout is not None else 120,
@@ -412,8 +427,8 @@ def grade_llm_judge(
         truncation_note = None
 
     judge_label = (
-        f"azure:{config.get('azure_deployment', AZURE_DEPLOYMENT)}"
-        if backend == "azure"
+        f"{backend}:{config.get('azure_deployment', AZURE_DEPLOYMENT)}"
+        if backend in {"azure", "openrouter-azure"}
         else config.get("judge_model", OPENAI_DEFAULT_MODEL)
     )
 

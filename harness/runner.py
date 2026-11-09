@@ -85,9 +85,9 @@ class Runner:
             raise ValueError("Implement total_cost_usd(phase) in the harness integration before running")
         if allow_paid:
             from graders import llm_judge
-            if (llm_judge.BACKEND, llm_judge.AZURE_DEPLOYMENT, llm_judge.JUDGE_REASONING_EFFORT) != (
-                "azure", "gpt-5.6-sol", "medium"
-            ):
+            if (llm_judge.BACKEND not in {"azure", "openrouter-azure"}
+                    or llm_judge.AZURE_DEPLOYMENT != "gpt-5.6-sol"
+                    or llm_judge.JUDGE_REASONING_EFFORT != "medium"):
                 raise ValueError("Restore the fixed Azure gpt-5.6-sol, medium judge settings before execution")
         directory.mkdir(parents=True, exist_ok=True)
         fingerprint = {"version": 1, "release": digest(release), "configuration": identity}
@@ -316,13 +316,25 @@ def main(argv=None):
                             *sorted((release_root / "mock_mcp/state").glob("*_baseline.json"))]
             identity = {"config": config, "code": {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
                                                      for p in source_files if not p.name.startswith("test_")}}
+            from graders import llm_judge
+            identity["judge_transport"] = {
+                "backend": llm_judge.BACKEND,
+                "model": llm_judge.AZURE_DEPLOYMENT,
+                "reasoning_effort": llm_judge.JUDGE_REASONING_EFFORT,
+                "endpoint": ("https://openrouter.ai/api/v1/chat/completions"
+                             if llm_judge.BACKEND == "openrouter-azure"
+                             else llm_judge.AZURE_ENDPOINT),
+                "provider": ({"only": ["azure"], "allow_fallbacks": False,
+                              "require_parameters": True}
+                             if llm_judge.BACKEND == "openrouter-azure" else None),
+            }
             if args.stage == "package":
                 identity["adapter"] = load_json((output / "run.json").read_bytes())["configuration"]["adapter"]
             else:
                 previous = output / "run.json"
                 if previous.exists():
                     old = load_json(previous.read_bytes())["configuration"]
-                    if any(old[key] != identity[key] for key in ("config", "code")):
+                    if any(old.get(key) != identity[key] for key in ("config", "code", "judge_transport")):
                         raise ValueError("Run inputs changed; refusing to load the adapter")
                 adapter = load_adapter(config["adapter"], config["options"], output)
                 identity["adapter"] = adapter.identity()

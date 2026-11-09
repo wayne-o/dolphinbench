@@ -668,8 +668,8 @@
     "mock_mcp/server.py": "b5e932e0221face6f6ecc1c630b4e9ce940fdd6098fc428cf04c39848dbc13f1",
     "graders/mechanical.py": "ce472e784015c539d53aa90f90fd47eaaf5204c77d22e0950fe467e5ccb3c315",
     "graders/__init__.py": "5225725e8e1d3933832f47ab562ad17cdc5bed1d9f028ee47c7a6f56d6336595",
-    "graders/judge_recording.py": "52a09c1335e0de6582260149f7e90ce5c2cbf36792436e2abca4ae73369fb12c",
-    "graders/llm_judge.py": "7679bc76b57a7944019c36f052f750bcdcd45f47720367161c81d0d3f7916046",
+    "graders/judge_recording.py": "1b565a998bb74d464b875fe2dfd50731bc9f3d1cfdc5e6bef81f74117a5836e7",
+    "graders/llm_judge.py": "7ef39fb9d7f18a234ae2d124795b13d56b5b6e5f7c6569892122758169fdc24e",
     "tests/morgan/state.json": "ea94a8c67f454b2ce9f81812ff69d1c4e5ccc2270fef995b738c532d70b63f9d",
     "tests/alex/state.json": "b2e9b6b9e0f48ec23e9ae5ec4d803c050db6c6914dfc1d47ccdf545b3c77b68a",
     "harness/dataset.py": "a790ca29c556fd152947b836fd084006c521e6d52522d0cd98be7bc53c5431c9"

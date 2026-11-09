@@ -79,7 +79,7 @@ def replay_judge(messages: list[dict], settings: dict):
     def handler(system_prompt, user_prompt, config):
         from graders.llm_judge import _extract_json
 
-        if config.get("backend", "azure") != "azure":
+        if config.get("backend", "azure") not in {"azure", "openrouter-azure"}:
             raise ValueError("Submission grading requires the benchmark's Azure judge")
         if (settings.get("model") != "gpt-5.6-sol"
                 or settings.get("reasoning_effort") != "medium"):

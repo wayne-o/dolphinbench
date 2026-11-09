@@ -318,6 +318,14 @@ class RunnerTests(unittest.TestCase):
                 Runner(self.release, self.root / "paid", self.adapter, identity={}, allow_paid=True)
         self.assertFalse(self.calls)
 
+    def test_openrouter_azure_keeps_the_fixed_judge(self):
+        with patch("graders.llm_judge.BACKEND", "openrouter-azure"):
+            Runner(self.release, self.root / "router", self.adapter, identity={}, allow_paid=True)
+            with patch("graders.llm_judge.JUDGE_REASONING_EFFORT", "high"):
+                with self.assertRaisesRegex(ValueError, "fixed Azure"):
+                    Runner(self.release, self.root / "wrong", self.adapter, identity={}, allow_paid=True)
+        self.assertFalse(self.calls)
+
     def test_app_scope_and_state_match_legacy_semantics(self):
         for scope in (None, [], ["send_email"], [{"name": "send_email"}]):
             spec = {"tools": scope, "mock_state": {"marker": "initial"}}
@@ -381,6 +389,11 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(json.loads(output.getvalue())["model_calls"], 0)
         run.assert_not_called()
         self.assertTrue((self.root / "prepared/run.json").exists())
+        with patch("harness.runner.read_release", return_value=self.release), \
+                patch("harness.runner.load_adapter", side_effect=AssertionError("Loaded changed run")), \
+                patch("graders.llm_judge.BACKEND", "openrouter-azure"):
+            with self.assertRaises(SystemExit):
+                main(["prepare", "--config", str(config)])
 
     def test_semantic_grading_without_approval_never_calls_provider(self):
         self.runner.ingest()
