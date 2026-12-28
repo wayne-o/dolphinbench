@@ -44,7 +44,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/builtin-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/builtin-configuration.zip",
           "sha256": "5faa3c3b70a0670a5388028d094b3e263af0a628d45b2e9d8996b7542221007c"
         },
         "source": {
@@ -114,7 +114,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/mem0-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/mem0-configuration.zip",
           "sha256": "ee75fb1e4fafde02370e45554048a4463c11ed1aff2c01e823054838c09d3e3f"
         },
         "source": {
@@ -184,7 +184,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/honcho-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/honcho-configuration.zip",
           "sha256": "547626d2b94d00035b1e3d1a19a215146f50354f67589aa6f42cd3b3a650a3f1"
         },
         "source": {
@@ -254,7 +254,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/hindsight-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/hindsight-configuration.zip",
           "sha256": "eb1c069251c60ecb8e290f4b237eccf48addfa0cf635365de469ed01c0a86b24"
         },
         "source": {
@@ -324,7 +324,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/minimax-builtin-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/minimax-builtin-configuration.zip",
           "sha256": "c873642feac7cdc3b5aff7e51b3c046dd382f6826b3cb38371507ce575a814ed"
         },
         "source": {
@@ -394,7 +394,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/minimax-mem0-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/minimax-mem0-configuration.zip",
           "sha256": "cf17d2fee60a8606faa3ea2db2e9fc2f88840eba8da4accbd8f983b0f602b641"
         },
         "source": {
@@ -464,7 +464,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/luna-supermemory-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/luna-supermemory-configuration.zip",
           "sha256": "01dc011d029e1111b0b50eb1424e072bb53c238ac41ec103ea6d0384f9d1bea9"
         },
         "source": {
@@ -534,7 +534,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/minimax-honcho-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/minimax-honcho-configuration.zip",
           "sha256": "6cabf7e4c5d481e0404ae1dd02a7dc68d52d0625c3219d4dd44ec1033abd87da"
         },
         "source": {
@@ -604,7 +604,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/minimax-hindsight-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/minimax-hindsight-configuration.zip",
           "sha256": "77d362659f54e3aba20c37666801baedc2d61917dcc01862dc00a1ed5a4c7595"
         },
         "source": {
@@ -674,7 +674,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/minimax-supermemory-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/minimax-supermemory-configuration.zip",
           "sha256": "df7f1b8b4a33fbd5c70b56940912e16f68b2bd9fe898bdf2ec1c04baee990f41"
         },
         "source": {
@@ -744,7 +744,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/claude-builtin-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/claude-builtin-configuration.zip",
           "sha256": "b7faf2a5ff617654d0b171024c94a13e206eb4e695ef6126f91b213553c6cb34"
         },
         "source": {
@@ -814,7 +814,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/claude-honcho-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/claude-honcho-configuration.zip",
           "sha256": "411b513f61153deba128b01949caf6f36d413a07941bdeda8965b55ce72949d8"
         },
         "source": {
@@ -884,7 +884,7 @@
       },
       "evidence": {
         "configuration": {
-          "url": "https://dolphinbench.ai/leaderboard/cost-records/claude-mem0-configuration.zip",
+          "url": "https://dolphinbench.pollenapp.ai/leaderboard/cost-records/claude-mem0-configuration.zip",
           "sha256": "0afde104822a121d32091b1ec64dc995d2373be98a4b734458e09e16e15c972b"
         },
         "source": {
@@ -912,5 +912,5 @@
       "runs_url": "https://github.com/mem0ai/dolphinbench/tree/main/results/claude-code/claude-sonnet-5/mem0"
     }
   ],
-  "release_sha256": "40107f293243a6cb3941c16e75ce2e3495ed31c68a1015b8537efeb8dfec2ae9"
+  "release_sha256": "85c6150b34b310d612e291ab0d76ad5a360cd9d3984327e97810e15f49f1af74"
 }

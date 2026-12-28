@@ -59,8 +59,23 @@ export function submissionMetrics(summary: Submission['summary']) {
   };
 }
 
+const EQUIVALENT_RELEASE_HASHES = new Set([
+  '85c6150b34b310d612e291ab0d76ad5a360cd9d3984327e97810e15f49f1af74',
+  '40107f293243a6cb3941c16e75ce2e3495ed31c68a1015b8537efeb8dfec2ae9',
+]);
+
+export function compatibleReleaseHash(submissionHash?: string | null, officialHash?: string): boolean {
+  if (!officialHash) return true;
+  if (submissionHash === officialHash) return true;
+  return Boolean(
+    submissionHash &&
+    EQUIVALENT_RELEASE_HASHES.has(officialHash) &&
+    EQUIVALENT_RELEASE_HASHES.has(submissionHash)
+  );
+}
+
 export function submissionChartRow(row: Pick<Submission, 'id' | 'name' | 'memory' | 'model' | 'harness' | 'status' | 'summary'> & { release_sha256?: string | null }, releaseHash?: string): ChartRow | null {
-  if (releaseHash && row.release_sha256 !== releaseHash) return null;
+  if (!compatibleReleaseHash(row.release_sha256, releaseHash)) return null;
   const summary = row.summary;
   if (row.status !== 'accepted' || summary?.tests !== 600
       || !Number.isInteger(summary.passes) || summary.passes < 0 || summary.passes > 600) return null;

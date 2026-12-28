@@ -5,7 +5,7 @@ import { Fragment, useEffect, useRef, useState, type FormEvent } from 'react';
 import { upload } from '@vercel/blob/client';
 import { ArrowLeft, ArrowRight, ChevronDown, Download, FileArchive, Link2, LoaderCircle, RefreshCw, Trash2, Upload, X } from 'lucide-react';
 import type { Submission } from '@/lib/submissions';
-import { formatLatency, submissionMetrics } from '@/lib/results';
+import { compatibleReleaseHash, formatLatency, submissionMetrics } from '@/lib/results';
 import officialResults from '@/content/official-results.json';
 
 declare global {
@@ -113,7 +113,7 @@ function SubmissionTable({ rows }: { rows: Submission[] }) {
                   onClick={() => setExpanded(expanded === row.id ? null : row.id)}><ChevronDown size={16} aria-hidden="true" /></button>
               </div>
               <span className="mt-1 block text-xs font-normal text-muted">Self-submitted · Unverified</span>
-              {officialResults.release_sha256 && row.release_sha256 !== officialResults.release_sha256 &&
+              {!compatibleReleaseHash(row.release_sha256, officialResults.release_sha256) &&
                 <span className="mt-1 block text-xs font-normal text-muted">Different dataset version</span>}
             </th>
             <td>{row.memory}</td><td>{row.model}</td><td>{row.harness}</td>

@@ -17,14 +17,19 @@ test('header, footer, and type system', async ({ page }) => {
   await expect(banner.getByRole('link', { name: 'DolphinBench', exact: true })).toHaveAttribute('href', '/');
   await expect(banner.getByRole('link', { name: 'GitHub', exact: true })).toHaveAttribute(
     'href',
-    'https://github.com/mem0ai/dolphinbench',
+    'https://github.com/wayne-o/dolphinbench',
+  );
+  await expect(banner.getByRole('link', { name: /Hosted by Pollen/ })).toHaveAttribute(
+    'href',
+    'https://pollenapp.ai',
   );
   await expect(banner.getByRole('link', { name: 'Discord', exact: true })).toHaveAttribute('href', /discord|mem0\.dev/);
   await expect(navigation.getByRole('link', { name: /^Paper/ })).toHaveAttribute('href', /^https:\/\//);
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText('Mapping the Pareto frontier of agent memory');
   await expect(footer.getByRole('link', { name: 'mem0', exact: true })).toHaveAttribute('href', 'https://mem0.ai');
-  await expect(footer.getByRole('link', { name: 'dolphinbench@mem0.ai' })).toHaveAttribute('href', 'mailto:dolphinbench@mem0.ai');
+  await expect(footer.getByRole('link', { name: 'Pollen', exact: true })).toHaveAttribute('href', 'https://pollenapp.ai');
+  await expect(footer.getByRole('link', { name: 'wayne@pollenapp.ai' })).toHaveAttribute('href', 'mailto:wayne@pollenapp.ai');
   await expect(footer.getByRole('navigation', { name: 'Footer' }).getByRole('link'))
     .toHaveText(['Leaderboard', 'Dataset', /^Paper/, /^Discord/, /^GitHub/]);
   for (const link of await banner.locator('a[href^="http"]').all()) {

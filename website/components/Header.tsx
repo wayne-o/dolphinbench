@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Github } from 'lucide-react';
 import { DiscordIcon } from './icons';
 import DolphinMark from './DolphinMark';
-import { discordUrl, paperUrl, repositoryUrl } from '@/lib/site';
+import { discordUrl, paperUrl, pollenUrl, repositoryUrl } from '@/lib/site';
 
 const links = [
   ['/', 'Home'],
@@ -60,11 +60,14 @@ export default function Header() {
           </a>
         </nav>
         <div className="flex items-center gap-2">
+          <a href={pollenUrl} {...external} className={pill} title="Hosted by Pollen (pollenapp.ai)">
+            Hosted by Pollen <span aria-hidden="true">↗</span>
+          </a>
           <a href={discordUrl} {...external} className={pill} title="Join the DolphinBench Discord">
             <DiscordIcon size={16} />
             Discord
           </a>
-          <a href={repositoryUrl} {...external} className={pill} title="DolphinBench on GitHub">
+          <a href={repositoryUrl} {...external} className={pill} title="DolphinBench fork on GitHub">
             <Github size={16} aria-hidden="true" />
             GitHub
           </a>
