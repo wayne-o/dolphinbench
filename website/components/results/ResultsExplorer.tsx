@@ -60,7 +60,7 @@ function ResultsContent({ configurationResults, releaseHash, showLeaderboardLink
   const [activeId, setActiveId] = useState<string | null>(null);
   const [metric, setMetric] = useState<Metric>('cost');
   const [view, setView] = useState<View>('config');
-  const [includeSubmissions, setIncludeSubmissions] = useState(false);
+  const [includeSubmissions, setIncludeSubmissions] = useState(true);
   const [submittedRows, setSubmittedRows] = useState<ChartRow[]>([]);
   const [submissionState, setSubmissionState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [submissionAttempt, setSubmissionAttempt] = useState(0);
@@ -119,7 +119,11 @@ function ResultsContent({ configurationResults, releaseHash, showLeaderboardLink
     <div className="flex flex-wrap items-baseline justify-between gap-6 border-t border-ink pb-5 pt-8">
       <div className="flex flex-wrap items-baseline gap-5">
         <h2 className="text-2xl font-semibold">Results</h2>
-        <span className="text-sm text-muted">{coverageLabel(configurationResults.length)}</span>
+        <span className="text-sm text-muted">
+          {includeSubmissions && submittedRows.length > 0
+            ? `${coverageLabel(configurationResults.length)} · ${submittedRows.length} submitted`
+            : coverageLabel(configurationResults.length)}
+        </span>
       </div>
       <div className="flex gap-6 text-sm font-medium">
         <a href="/leaderboard/results.json" download="dolphinbench-results.json" className="text-link">Official results JSON</a>
@@ -158,10 +162,10 @@ function ResultsContent({ configurationResults, releaseHash, showLeaderboardLink
       </span>}
     </div>
     <ScatterChart rows={rows} allRows={configurations} metric={metric} onMetric={setMetric} activeId={activeId} onActive={setActiveId} showSubtitles={pair === 'all'} />
-    {configurationResults.length ? <>
-      <Breakdown rows={officialRows} view={view} onView={setView} views={views} total={600} />
+    {configurations.length ? <>
+      <Breakdown rows={rows} view={view} onView={setView} views={views} total={600} />
       <Lift rows={configurationResults} visibleIds={new Set(officialRows.map(row => row.id))} />
-      <ResultsTable rows={officialRows} total={configurationResults.length} sortKey={sortKey} sortDirection={sortDirection} onSort={sort} activeId={activeId} onActive={setActiveId} />
+      <ResultsTable rows={rows} total={configurations.length} sortKey={sortKey} sortDirection={sortDirection} onSort={sort} activeId={activeId} onActive={setActiveId} />
     </> : <p className="py-8 text-sm text-muted">No complete official results published yet.</p>}
   </div>;
 }

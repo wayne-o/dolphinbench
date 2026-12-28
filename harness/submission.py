@@ -350,9 +350,12 @@ def _phase_stats(records: list[dict], settings: dict, pricing: dict | None) -> d
             else:
                 cost += compute_call_cost(counts, model, pricing)
     durations = [row["duration_ms"] for row in records if "duration_ms" in row]
+    sorted_durations = sorted(durations)
+    p95_index = max(0, math.ceil(0.95 * len(sorted_durations)) - 1)
     return {"records": len(records), "model_responses": responses, "tokens": totals,
             "total_duration_ms": sum(durations) if len(durations) == len(records) else None,
             "median_duration_ms": statistics.median(durations) if durations else None,
+            "p95_duration_ms": sorted_durations[p95_index] if sorted_durations else None,
             "estimated_model_cost_usd": None if unknown else cost,
             "unpriced_model_responses": unknown}
 

@@ -70,7 +70,7 @@ export const metricValue = (row: ChartRow, metric: Metric) =>
 // Upper-left staircase: walking left to right, keep every point whose pass count exceeds the best so far.
 export function paretoFront(rows: ChartRow[], metric: Metric) {
   let best = -1;
-  return rows.filter(row => !row.submission && metricValue(row, metric) !== null)
+  return rows.filter(row => metricValue(row, metric) !== null)
     .sort((a, b) => metricValue(a, metric)! - metricValue(b, metric)! || b.passes - a.passes)
     .filter((row) => {
       if (row.passes <= best) return false;
@@ -94,7 +94,6 @@ export type BreakdownItem = {
 };
 
 export function breakdownItems(rows: ChartRow[], view: View): BreakdownItem[] {
-  rows = rows.filter(row => !row.submission);
   if (view === 'config')
     return rows.map((row) => ({
       label: row.memory.name,

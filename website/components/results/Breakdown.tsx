@@ -1,7 +1,7 @@
 'use client';
 
 import { barList, breakdownItems, type BarKey, type View } from '@/lib/results-view';
-import type { ResultRow } from '@/lib/results';
+import type { ChartRow } from '@/lib/results';
 import { memoryLogos } from '@/lib/logos';
 import Logo from './Logo';
 
@@ -19,7 +19,7 @@ export default function Breakdown({
   views,
   total,
 }: {
-  rows: ResultRow[];
+  rows: ChartRow[];
   view: View;
   onView: (view: View) => void;
   views: View[];
@@ -34,7 +34,7 @@ export default function Breakdown({
   return (
     <div className="breakdown mb-16">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-        <h3 className="text-md font-semibold">Official breakdown</h3>
+        <h3 className="text-md font-semibold">Performance breakdown</h3>
         {views.length > 1 && (
           <div className="segmented" role="group" aria-label="Breakdown view">
             {views.map((option) => (

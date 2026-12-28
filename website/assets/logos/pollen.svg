@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="-56 -56 112 112">
+  <rect x="-56" y="-56" width="112" height="112" rx="22" fill="#0B1320"/>
+  <defs>
+    <linearGradient id="pollenMark" x1="0" x2="0.85" y2="1">
+      <stop stop-color="#f6ffff"/>
+      <stop offset="0.25" stop-color="#62e5ff"/>
+      <stop offset="0.6" stop-color="#3684ff"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <ellipse transform="rotate(0)" cx="0" cy="-18" rx="17" ry="26" fill="url(#pollenMark)" opacity="0.86"/>
+  <ellipse transform="rotate(60)" cx="0" cy="-18" rx="17" ry="26" fill="url(#pollenMark)" opacity="0.86"/>
+  <ellipse transform="rotate(120)" cx="0" cy="-18" rx="17" ry="26" fill="url(#pollenMark)" opacity="0.86"/>
+  <ellipse transform="rotate(180)" cx="0" cy="-18" rx="17" ry="26" fill="url(#pollenMark)" opacity="0.86"/>
+  <ellipse transform="rotate(240)" cx="0" cy="-18" rx="17" ry="26" fill="url(#pollenMark)" opacity="0.86"/>
+  <ellipse transform="rotate(300)" cx="0" cy="-18" rx="17" ry="26" fill="url(#pollenMark)" opacity="0.86"/>
+  <circle r="8.5" fill="#ffffff"/>
+</svg>

@@ -4,6 +4,7 @@ import { db } from './db';
 import type { SessionIdentity } from './auth';
 import { receiptToken, turnstileConfigured, validReceipt } from './submission-access';
 import { localPreview } from './preview';
+import { siteUrl } from './site';
 
 export const MAX_UPLOAD_BYTES = 256 * 1024 * 1024;
 export const PAGE_SIZE = 30;
@@ -183,7 +184,11 @@ export async function listSubmissions(account: SessionIdentity | null, view: str
         AND jsonb_typeof(summary->'ingestion'->'total_cost_usd') = 'number'
         AND jsonb_typeof(summary->'execution'->'total_cost_usd') = 'number') OR
       (${view} = 'mine' AND browser_hash = ${browser}) OR ${view} = 'admin'
-    ORDER BY created_at DESC, id DESC LIMIT ${PAGE_SIZE + 1} OFFSET ${page * PAGE_SIZE}`;
+    ORDER BY
+      CASE WHEN ${view} = 'public' THEN (summary->>'passes')::int END DESC NULLS LAST,
+      CASE WHEN ${view} = 'public' THEN (summary->>'total_cost_usd')::numeric END ASC NULLS LAST,
+      created_at DESC, id DESC
+    LIMIT ${PAGE_SIZE + 1} OFFSET ${page * PAGE_SIZE}`;
   return { submissions: rows.slice(0, PAGE_SIZE).map(row => view === 'mine'
     ? { ...row, receipt: receiptToken(row.id) } : row) as unknown as Submission[], hasMore: rows.length > PAGE_SIZE };
 }
@@ -223,14 +228,17 @@ export async function moderateSubmission(account: SessionIdentity, id: string, b
 }
 
 export async function wakeValidator() {
-  const origin = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : process.env.DOLPHINBENCH_VALIDATOR_ORIGIN;
+  const origin = process.env.DOLPHINBENCH_VALIDATOR_ORIGIN
+    || (process.env.VERCEL_ENV === 'production'
+      ? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : siteUrl)
+      : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined);
   if (!origin || !process.env.CRON_SECRET) return;
   try {
     const response = await fetch(new URL('/api/submission_validator/', origin), {
       method: 'POST', headers: { Authorization: `Bearer ${process.env.CRON_SECRET}`,
         ...(process.env.VERCEL_AUTOMATION_BYPASS_SECRET
           ? { 'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET } : {}) },
-      signal: AbortSignal.timeout(330_000), cache: 'no-store',
+      signal: AbortSignal.timeout(280_000), cache: 'no-store',
     });
     if (!response.ok) console.error('Validator wake failed', response.status);
   } catch { console.error('Validator wake failed; queued work remains available for retry.'); }

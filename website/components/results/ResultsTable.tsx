@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown } from 'lucide-react';
-import { colorFor, formatTotalCost, formatLatency, percent, personaNames, type Persona, type ResultRow } from '@/lib/results';
+import { colorFor, formatTotalCost, formatLatency, percent, personaNames, type ChartRow, type Persona, type ResultRow } from '@/lib/results';
 import type { SortDirection, SortKey } from '@/lib/results-view';
 import { memoryLogos } from '@/lib/logos';
 import Logo from './Logo';
@@ -26,7 +26,7 @@ export default function ResultsTable({
   activeId,
   onActive,
 }: {
-  rows: ResultRow[];
+  rows: ChartRow[];
   total: number;
   sortKey: SortKey;
   sortDirection: SortDirection;
@@ -44,7 +44,7 @@ export default function ResultsTable({
   return (
     <div className="results-table-wrap">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-4">
-        <h3 className="text-md font-semibold">Official results</h3>
+        <h3 className="text-md font-semibold">Leaderboard results</h3>
         <span className="text-sm text-muted">
           {rows.length} of {total} configurations shown
         </span>
@@ -83,6 +83,11 @@ export default function ResultsTable({
                       aria-expanded={expanded === row.id} aria-controls={`result-${encodeURIComponent(row.id)}`}
                       onClick={() => setExpanded(expanded === row.id ? null : row.id)}><ChevronDown size={16} aria-hidden="true" /></button>
                   </span>
+                  {row.submission && (
+                    <span className="mt-0.5 block text-xs font-normal text-muted">
+                      {row.submission.name} · Submitted
+                    </span>
+                  )}
                 </th>
                 <td>
                   <span className="block">{row.model.name}</span>
@@ -102,12 +107,30 @@ export default function ResultsTable({
                 <td className="text-right font-mono text-sm">{formatLatency(row.p95_latency_seconds)}</td>
               </tr>
               {expanded === row.id && <tr id={`result-${encodeURIComponent(row.id)}`}><td colSpan={columns.length}>
-                <dl className="persona-scores">{(Object.keys(personaNames) as Persona[]).map(persona => <div key={persona}>
-                  <dt><a className="text-link" href={row.runs_url ? `${row.runs_url}/${persona}` : row.personas[persona].source.url}>{personaNames[persona]}</a></dt>
-                  <dd>{row.personas[persona].passes} / 200 <span className="text-muted">({percent(row.personas[persona].passes / 200)})</span></dd>
-                </div>)}</dl>
-                {row.runs_url && <a className="mt-4 inline-block text-link" href={row.runs_url}>View run details</a>}
-                {row.agent_inference_cost_scope && <p className="mt-3 text-xs text-muted">{row.agent_inference_cost_scope}</p>}
+                {'personas' in row ? (
+                  <>
+                    <dl className="persona-scores">{(Object.keys(personaNames) as Persona[]).map(persona => <div key={persona}>
+                      <dt><a className="text-link" href={(row as ResultRow).runs_url ? `${(row as ResultRow).runs_url}/${persona}` : (row as ResultRow).personas[persona].source.url}>{personaNames[persona]}</a></dt>
+                      <dd>{(row as ResultRow).personas[persona].passes} / 200 <span className="text-muted">({percent((row as ResultRow).personas[persona].passes / 200)})</span></dd>
+                    </div>)}</dl>
+                    {row.runs_url && <a className="mt-4 inline-block text-link" href={row.runs_url}>View run details</a>}
+                    {row.agent_inference_cost_scope && <p className="mt-3 text-xs text-muted">{row.agent_inference_cost_scope}</p>}
+                  </>
+                ) : (
+                  <>
+                    <dl className="persona-scores">{(Object.keys(personaNames) as Persona[]).map(persona => {
+                      const count = row.submission?.passes_by_persona?.[persona];
+                      return <div key={persona}>
+                        <dt>{personaNames[persona]}</dt>
+                        <dd>{typeof count === 'number' ? <>{count} / 200 <span className="text-muted">({percent(count / 200)})</span></> : 'Unavailable'}</dd>
+                      </div>;
+                    })}</dl>
+                    {row.submission?.archive_sha256 && (
+                      <p className="mt-3 break-all text-xs text-muted">Validated ZIP SHA-256: {row.submission.archive_sha256}</p>
+                    )}
+                    <p className="mt-2 text-xs text-muted">Cost includes agent and memory-system processing during ingestion and testing.</p>
+                  </>
+                )}
               </td></tr>}
               </Fragment>
             ))}
