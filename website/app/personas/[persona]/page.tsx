@@ -14,6 +14,12 @@ import {
 import PersonaHeader from '@/components/PersonaHeader';
 import { personaMetadata } from '@/lib/persona-metadata';
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return [{ persona: 'alex' }, { persona: 'morgan' }, { persona: 'riley' }];
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ persona: string }> }) {
   return personaMetadata((await params).persona, 'overview');
 }

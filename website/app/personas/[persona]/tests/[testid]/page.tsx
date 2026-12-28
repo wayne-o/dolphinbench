@@ -14,6 +14,14 @@ import EventReference from '@/components/EventReference';
 import AppState from '@/components/AppState';
 import { testMetadata } from '@/lib/persona-metadata';
 
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return ['alex', 'morgan', 'riley'].flatMap((persona) =>
+    getPersonaData(persona).tests.map((test) => ({ persona, testid: test.id })),
+  );
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ persona: string; testid: string }> }) {
   const { persona, testid } = await params;
   return testMetadata(persona, testid);
