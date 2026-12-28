@@ -3,7 +3,7 @@ import { after } from 'next/server';
 import { completeUpload, readRequestJson, requestFailure, requireSameOrigin, requireSubmissions,
   SubmissionRequestError, uploadPermission, wakeValidator } from '@/lib/submissions';
 
-export const maxDuration = 360;
+export const maxDuration = 300;
 
 export async function POST(request: Request) {
   try {
