@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/out
+**/.vercel
+**/.env*
+**/.venv
+**/.pytest_cache
+**/__pycache__
+website/public/data
+website/.validation
+website/test-results
+website/playwright-report
+results
+construction
+services
+session_map.json
