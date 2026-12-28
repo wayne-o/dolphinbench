@@ -3,7 +3,7 @@ import { currentSession } from '@/lib/current-session';
 import { completeUpload, moderateSubmission, readReceipt, readRequestJson, requestFailure, requireSameOrigin,
   requireSubmissions, SubmissionRequestError, wakeValidator, withdrawSubmission } from '@/lib/submissions';
 
-export const maxDuration = 360;
+export const maxDuration = 300;
 type Context = { params: Promise<{ id: string }> };
 const receipt = (request: Request) => request.headers.get('authorization')?.replace(/^Bearer /, '') || '';
 
