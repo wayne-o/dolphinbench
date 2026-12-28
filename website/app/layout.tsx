@@ -88,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="mb-2">
                 Open Apache 2.0 benchmark created by{' '}
                 <a href={mem0Url} {...external} className="font-medium text-ink transition-colors hover:text-muted">mem0</a>
-                {' · '}Community leaderboard &amp; OpenRouter-judge instance hosted by{' '}
+                {' · '}Community leaderboard &amp; public submission instance hosted by{' '}
                 <a href={pollenUrl} {...external} className="font-medium text-ink transition-colors hover:text-muted">Pollen</a>.
               </p>
               <p>
